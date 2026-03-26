@@ -1,0 +1,26 @@
+:root {
+  font-family: "Josefin Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #161722;
+  color: #f2f2f2;
+}
+
+.auth-page,
+.todos-page {
+  max-width: 540px;
+  margin: 64px auto;
+  padding: 24px;
+}
+
+button,
+input {
+  font: inherit;
+}
