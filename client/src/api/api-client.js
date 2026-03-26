@@ -11,7 +11,7 @@ export async function apiRequest(path, options = {}) {
 
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}));
-    throw new Error(payload.message ?? "Request failed");
+    throw new Error(payload.message || "Request failed");
   }
 
   if (response.status === 204) {
