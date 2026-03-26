@@ -1,48 +1,17 @@
-# Vite + React Router + shadcn/ui (JavaScript) Template
+# Client (React + Vite)
 
-This repository is a minimal SPA template designed for teaching and bootstrapping frontend projects.
+Todo app frontend with login/register pages and a protected `/todos` route.
 
-## Included
-- Vite + React (ES Modules)
-- React Router (BrowserRouter via `createBrowserRouter`)
-- Tailwind CSS v4 integrated as a Vite plugin
-- ESLint (React + Hooks + React Refresh rules)
-- shadcn/ui-ready structure (JavaScript mode)
+## Scripts
+- `npm run dev`
+- `npm run build`
+- `npm run preview`
+- `npm run lint`
+- `npm test`
 
-## Requirements
-- Node.js 22+ recommended
+## Environment
+Create `.env` from `.env.example`.
 
-## Install and run
 ```bash
-npm install
-npm run dev
-```
-
-## Build
-```bash
-npm run build
-npm run preview
-```
-
-## Lint
-```bash
-npm run lint
-npm run lint:fix
-```
-
-## Routing and deployment notes (S3/CloudFront)
-This template uses BrowserRouter. In static hosting, the CDN must rewrite unknown routes back to `/index.html`.
-For AWS CloudFront, configure custom error responses:
-- 403 → `/index.html` (200)
-- 404 → `/index.html` (200)
-
-## shadcn/ui usage (JavaScript mode)
-shadcn/ui is TypeScript-first, but it supports JavaScript components through the CLI.
-This repo includes a `components.json` with `"tsx": false`.
-
-Add more components:
-```bash
-npx shadcn@latest add button
-npx shadcn@latest add card
-npx shadcn@latest add input
+VITE_API_BASE_URL=http://localhost:3000
 ```
