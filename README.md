@@ -6,8 +6,10 @@ This project is a full-stack Todo application with authentication and persistent
 The app lets users register/login, create todos, mark todos complete, and organize todos with tags. Each user only sees and modifies their own data.
 
 ## Live Links
-- Frontend URL (Render Static Site): (add after deploy)
-- Backend URL (Render Web Service): (add after deploy)
+- Frontend URL (Render Static Site): https://level-4-capstone-1.onrender.com
+- Backend URL (Render Web Service): https://level-4-capstone.onrender.com
+- Backend Health Check: https://level-4-capstone.onrender.com/health
+
 
 ## Architecture Overview
 React (Vite SPA) -> Express API -> Prisma ORM -> PostgreSQL
