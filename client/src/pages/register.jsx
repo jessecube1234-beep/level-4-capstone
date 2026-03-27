@@ -1,25 +1,32 @@
+// Register page creates a user account and logs the user in immediately.
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "@/api/auth-api.js";
 import { useAuth } from "@/auth/use-auth.js";
 
 export function RegisterPage() {
+  // Router helper for post-register navigation.
   const navigate = useNavigate();
+  // Auth helper gives access to login() and current auth status.
   const { login, isAuthenticated } = useAuth();
 
+  // Form + UI status state.
   const [formData, setFormData] = useState({ email: "", password: "", confirmPassword: "" });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // If already authenticated, skip register page.
   useEffect(() => {
     if (isAuthenticated) {
       navigate("/todos", { replace: true });
     }
   }, [isAuthenticated, navigate]);
 
+  // Form submit handler for registration.
   async function handleSubmit(event) {
     event.preventDefault();
 
+    // Normalize email before API request.
     const email = formData.email.trim().toLowerCase();
 
     if (!email || !formData.password || !formData.confirmPassword) {
@@ -41,6 +48,7 @@ export function RegisterPage() {
     setError("");
 
     try {
+      // Register, persist JWT via auth context, and move to app.
       const response = await registerUser({ email, password: formData.password });
       login(response.token);
       navigate("/todos", { replace: true });
@@ -61,6 +69,7 @@ export function RegisterPage() {
             id="register-email"
             type="email"
             value={formData.email}
+            // Keep input controlled via component state.
             onChange={(event) => setFormData((prev) => ({ ...prev, email: event.target.value }))}
             autoComplete="email"
           />
@@ -70,6 +79,7 @@ export function RegisterPage() {
             id="register-password"
             type="password"
             value={formData.password}
+            // Keep input controlled via component state.
             onChange={(event) => setFormData((prev) => ({ ...prev, password: event.target.value }))}
             autoComplete="new-password"
           />
@@ -79,6 +89,7 @@ export function RegisterPage() {
             id="register-confirm-password"
             type="password"
             value={formData.confirmPassword}
+            // Keep input controlled via component state.
             onChange={(event) =>
               setFormData((prev) => ({ ...prev, confirmPassword: event.target.value }))
             }
