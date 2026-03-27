@@ -1,4 +1,4 @@
-# Level 4 Capstone - Todo App (AWS Full-Stack)
+# Level 4 Capstone - Todo App
 
 This project is a full-stack Todo application with authentication and persistent storage.
 
@@ -6,8 +6,8 @@ This project is a full-stack Todo application with authentication and persistent
 The app lets users register/login, create todos, mark todos complete, and organize todos with tags. Each user only sees and modifies their own data.
 
 ## Live Links
-- CloudFront URL: (add after deploy)
-- API Gateway URL: (add after deploy)
+- Frontend URL (Render Static Site): (add after deploy)
+- Backend URL (Render Web Service): (add after deploy)
 
 ## Architecture Overview
 React (Vite SPA) -> Express API -> Prisma ORM -> PostgreSQL
@@ -98,17 +98,21 @@ npm run dev
 - `CORS_ORIGIN`
 
 ## Deployment Notes
-### Frontend (S3 + CloudFront)
+### Frontend (Render Static Site)
 - Build with `npm run build`
-- Upload `client/dist` to private S3 bucket
-- CloudFront origin points to S3
-- Configure SPA fallback: 403/404 -> `/index.html` with 200
+- Publish directory: `dist`
+- Build command: `npm run build`
+- Add env var: `VITE_API_BASE_URL=<your-render-backend-url>`
+- Configure rewrite for SPA routes: `/*` -> `/index.html` (status `200`)
 
-### Backend (API Gateway + Lambda)
-- Deploy Express app via Lambda adapter (`server/src/lambda.js`)
-- Configure HTTP API with catch-all route (`$default`)
-- Set Lambda env vars for DB/JWT/CORS
-- Restrict CORS to CloudFront domain for production
+### Backend (Render Web Service)
+- Root directory: `server`
+- Start command: `npm run start`
+- Set env vars:
+  - `DATABASE_URL=<render-postgres-connection-string>`
+  - `JWT_SECRET=<strong-random-secret>`
+  - `CORS_ORIGIN=<your-render-frontend-url>`
+  - `PORT` is provided by Render automatically
 
 ## Troubleshooting
 - `401 Unauthorized`: check JWT token in `Authorization: Bearer <token>` header

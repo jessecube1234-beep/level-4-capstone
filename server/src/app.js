@@ -7,7 +7,7 @@ import { todosRouter } from "./routes/todos-routes.js";
 import { tagsRouter } from "./routes/tags-routes.js";
 
 export function createApp() {
-  // Create isolated app instance (useful for tests/serverless).
+  // Create isolated app instance (useful for tests and app bootstrapping).
   const app = express();
 
   // Enable CORS only for configured frontend origin.
